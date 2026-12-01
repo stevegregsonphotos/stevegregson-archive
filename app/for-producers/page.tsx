@@ -13,7 +13,6 @@ import {
 } from "../../components/directory/DirectoryParts";
 import {
   faqJsonLd,
-  listSentence,
   Questions,
   serviceJsonLd,
   type Question,
@@ -121,7 +120,6 @@ export default async function ForProducersPage() {
   const hero = heroImage
     ? { src: getSelectedWorkDisplayUrl("production", heroImage.filename), alt: heroImage.alt }
     : { src: getProductionImageUrl(feature.slug, feature.hero), alt: feature.heroAlt || feature.title };
-  const topVenues = venues.slice(0, 4).map((venue) => venue.name);
   const crumbs = [
     { name: "Commissions", href: "/commissions" },
     { name: "Producers", href: PAGE_URL },
@@ -245,9 +243,6 @@ export default async function ForProducersPage() {
             <div className="dir-list-heading">
               <h2 className="dir-label" id="venues-heading">Theatres photographed</h2>
             </div>
-            <p className="dir-row-meta" style={{ margin: "0 0 1.2rem", lineHeight: 1.6 }}>
-              Including {listSentence(topVenues)}.
-            </p>
             <ul>
               {venues.slice(0, 24).map((venue) =>
                 venue.slug ? (
