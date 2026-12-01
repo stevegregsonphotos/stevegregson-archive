@@ -48,6 +48,62 @@ type ProductionPageProps = {
   }>;
 };
 
+const MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+function sameText(a: string | null | undefined, b: string | null | undefined) {
+  return (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
+}
+
+/*
+ * When the same show was photographed at the same venue more than once,
+ * the page titles would otherwise be identical. In that case only, add the
+ * year to the title — or the month and year if both were in the same year.
+ */
+async function distinguishedProductionTitle(production: {
+  slug: string;
+  title: string;
+  venue: string;
+  month?: number | null;
+  year?: number | null;
+}): Promise<string> {
+  let index: Awaited<ReturnType<typeof getCachedProductionIndex>>;
+  try {
+    index = await getCachedProductionIndex();
+  } catch {
+    return production.title;
+  }
+
+  const twins = index.filter(
+    (entry) =>
+      entry.slug !== production.slug &&
+      sameText(entry.title, production.title) &&
+      sameText(entry.venue, production.venue),
+  );
+
+  if (twins.length === 0 || !production.year) {
+    return production.title;
+  }
+
+  const sameYear = twins.some((entry) => entry.year === production.year);
+  const ownMonth =
+    production.month ??
+    index.find((entry) => entry.slug === production.slug)?.month ??
+    null;
+  const month =
+    ownMonth && ownMonth >= 1 && ownMonth <= 12
+      ? MONTH_NAMES[ownMonth - 1]
+      : null;
+
+  if (sameYear && month) {
+    return `${production.title} (${month} ${production.year})`;
+  }
+
+  return `${production.title} (${production.year})`;
+}
+
 export async function generateMetadata({
   params,
 }: ProductionPageProps): Promise<Metadata> {
@@ -83,7 +139,7 @@ export async function generateMetadata({
     `/productions/${production.slug}`;
 
   const title =
-    `${production.title} — Theatre Photography at ${production.venue}`;
+    `${await distinguishedProductionTitle(production)} — Theatre Photography at ${production.venue}`;
 
   const description =
     `${production.title} at ${production.venue} (${production.year}), photographed by London theatre photographer Steve Gregson. Production photography, cast and creative credits.`;
