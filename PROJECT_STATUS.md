@@ -1,6 +1,6 @@
 # Steve Gregson Archive — Project Status (handover)
 
-Last updated: 1 December 2026, 14:40 (London)
+Last updated: 1 December 2026, 14:45 (London)
 
 This is the short handover a new chat should read first. Keep it short:
 it is read at the start of every chat, so length costs usage. Older, longer
@@ -119,16 +119,17 @@ cost an extra Vercel build.
 
 ## Waiting / in progress
 
-- **ON TEST BRANCH 1 Dec (waiting for "go live"): duplicate production page
-  titles.** Monthly health check found 4 pairs with identical titles (same
+- **LIVE 1 Dec ~14:45: duplicate production page titles fixed.** (This
+  status commit pushed to live only — fast-forward the test branch with the
+  next job.) Monthly health check found 4 pairs with identical titles (same
   show, same venue, different years). `distinguishedProductionTitle()` in
   `app/productions/[slug]/page.tsx` adds the year (or month + year if both
   are the same year) to the title, only when another production has the
   same title + venue. Steve wrote the fix. Pages affected: black-box +
   black-box-guildhall-…-november-2023; the-dance-show-artsed-march-2025 +
   …-march-2023; dance-show-artsed-march-2022 + …-july-2021; a-sherlock-carol
-  + a-sherlock-carol-marylebone-theatre-november-2024. After go live: check
-  those 8 titles on live.
+  + a-sherlock-carol-marylebone-theatre-november-2024. Checked all 8 titles on
+  live after go live.
 
 - **LIVE 1 Dec ~14:30: homepage selling points + new /for-producers page**
   (Steve checked the preview on desktop, iPhone 16 Pro Max and iPhone SE). From the design review (canvas
