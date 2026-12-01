@@ -259,6 +259,50 @@ a {
   line-height: 1.15;
 }
 
+/* On shorter laptop screens the taller hero copy would reach the
+   "Selected work" label, so the label steps aside. */
+@media (max-height: 760px) {
+  .selected-work {
+    display: none;
+  }
+}
+
+/* Hero buttons: Check a date + the archive */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+.hero-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 0 1.2rem;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.hero-action:hover {
+  border-color: #c7a369;
+}
+
+.hero-action--primary {
+  border-color: #f4f0e8;
+  background: #f4f0e8;
+  color: #080808;
+}
+
+.hero-action--primary:hover {
+  border-color: #c7a369;
+  background: #c7a369;
+}
+
 .hero-footer {
   position: absolute;
   right: 3rem;
@@ -471,6 +515,19 @@ a {
   }
 }
 
+@media (max-width: 720px) {
+  .hero-actions {
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+  }
+
+  .hero-action {
+    min-height: 2.75rem;
+    padding: 0 0.95rem;
+    font-size: 0.5rem;
+  }
+}
+
 @media (max-width: 440px) {
   .brand-copy strong {
     font-size: 0.58rem;
@@ -550,8 +607,63 @@ a {
     bottom: 1rem;
     left: 2rem;
   }
+
+  .hero-actions {
+    display: none;
+  }
 }
 /* Homepage proof, work and enquiry */
+
+/* At-a-glance facts under the hero */
+.homepage-facts {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem 6vw;
+  background: #11100f;
+  color: #f4f0e8;
+}
+
+.homepage-facts dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
+}
+
+.homepage-facts dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.45rem;
+}
+
+.homepage-facts dt {
+  color: rgba(244, 240, 232, 0.7);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.homepage-facts dd {
+  margin: 0;
+  color: #c7a369;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .homepage-facts dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .homepage-facts {
+    padding: 1.5rem 1.4rem;
+  }
+}
 
 .homepage-proof {
   display: grid;
@@ -599,7 +711,7 @@ a {
 
 .homepage-credentials {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
   border-bottom: 1px solid rgba(17, 16, 15, 0.14);
   background: #f2f0eb;
   color: #11100f;
@@ -629,6 +741,28 @@ a {
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(0.95rem, 1.3vw, 1.25rem);
   line-height: 1.25;
+}
+
+/* BIPP sits after FRSA and the FEP award, a step smaller. */
+.homepage-credentials-minor span {
+  color: rgba(17, 16, 15, 0.7);
+}
+
+.homepage-credentials-minor p {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .homepage-credentials {
+    grid-template-columns: 1fr;
+  }
+
+  .homepage-credentials > div + div {
+    border-top: 1px solid rgba(17, 16, 15, 0.14);
+    border-left: 0;
+  }
 }
 
 .homepage-client-track {
@@ -864,6 +998,12 @@ a {
   margin: 0.08em 0;
 }
 
+.homepage-enquiry-links {
+  display: grid;
+  gap: 1.4rem;
+  justify-items: start;
+}
+
 .homepage-enquiry a {
   display: flex;
   align-items: center;
@@ -918,6 +1058,10 @@ a {
 
   .homepage-enquiry a {
     width: fit-content;
+  }
+
+  .homepage-enquiry-links {
+    justify-items: center;
   }
 }
 

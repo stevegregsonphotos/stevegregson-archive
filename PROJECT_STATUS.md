@@ -1,6 +1,6 @@
 # Steve Gregson Archive — Project Status (handover)
 
-Last updated: 27 November 2026, 14:45 (London)
+Last updated: 1 December 2026, 14:20 (London)
 
 This is the short handover a new chat should read first. Keep it short:
 it is read at the start of every chat, so length costs usage. Older, longer
@@ -118,6 +118,32 @@ cost an extra Vercel build.
 - **X (Twitter) removed — LIVE 1 Nov:** taken out of the site's hidden profile lists (`SAME_AS` in `app/layout.tsx` and `/llms.txt`), and from the Google Business Profile social links (Google review pending). Steve doesn't use X and can't log in; don't add it back. Went live together with the three 29 Oct items below (People search, Mac folder fix, Storage folder Download), so those are LIVE too.
 
 ## Waiting / in progress
+
+- **ON TEST BRANCH 1 Dec (waiting for "go live"): homepage selling points +
+  new /for-producers page.** From the design review (canvas
+  https://claude.ai/artifact/DGpi1VdHWVfHZHGi5YVYVn, Steve approved the
+  "Homepage — proposed changes" mockup). Homepage (`app/page.tsx`,
+  globals.css): hero buttons "Check a date" (/contact) + "See 500+
+  productions" (/archive) (`.hero-actions`, hidden on short landscape
+  phones; "Selected work" label hides below 760px tall so they don't meet);
+  new dark facts strip under the hero (`.homepage-facts`: 500+ · 24 hours ·
+  < 5 days · Silent); credentials now FRSA, FEP award, then BIPP smaller
+  (`.homepage-credentials-minor`, 3 columns, stacks ≤900px); final gold
+  section links "Check a date" + "For producers & marketing teams". Menu
+  still says CONTACT (Steve's choice). Steve's wording rules: "500+" not
+  an exact count (it rises); "< 5 days" for the full set; no year on the
+  hero photo (older show), so no credit line there.
+  New `/for-producers` (`app/for-producers/page.tsx`, house sector-page
+  style like drama schools/opera): hero (Selected Work "top-hatted…"
+  photo), stats, 3 points, most recent production, theatres list, producer
+  FAQs, recent productions, CTA. Data: new `theatres` in `lib/sectors.ts`
+  (public productions that aren't drama school or opera). Added to sitemap,
+  llms.txt, revalidate list, and a "For producers →" link in the
+  Commissions hero (not a 7th tile: that grid is built for six). No client
+  quote section yet: Steve to collect 1–2 real quotes first.
+  Also discussed (not built): outreach + seasonal digest emails to win
+  bigger clients (mockups on the canvas); Steve's social bios still say
+  "more than 400 productions".
 
 - **LIVE 27 Nov ~14:45: Transfers page Apple Passwords popup fix.** Every time the
   Transfers page opened, Safari's Apple Passwords offered Steve's saved

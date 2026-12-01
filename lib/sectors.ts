@@ -15,7 +15,7 @@ import { canonicalVenue } from "./venues";
 
 /**
  * Groups archive productions into the sectors that have their own landing
- * pages (drama schools, opera). Everything is worked out from the archive,
+ * pages (theatres & producers, drama schools, opera). Everything is worked out from the archive,
  * so the pages grow as productions are added.
  */
 
@@ -205,7 +205,31 @@ function buildSectorData(
     }
   }
 
+  // Theatres & producers: everything public that isn't a drama school or opera.
+  const theatreProductions: DirectoryProduction[] = [];
+  const theatreVenues = new Map<string, { name: string; slug: string | null; count: number }>();
+
+  for (const production of publicProductions) {
+    if (isOpera(production) || schoolFor(production)) continue;
+    theatreProductions.push(toEntry(production));
+
+    const venue = canonicalVenue(production.venue);
+    if (venue) {
+      const current = theatreVenues.get(venue.slug) ?? {
+        name: venue.name,
+        slug: venuePages.has(venue.slug) ? venue.slug : null,
+        count: 0,
+      };
+      current.count += 1;
+      theatreVenues.set(venue.slug, current);
+    }
+  }
+
   return {
+    theatres: {
+      productions: theatreProductions.sort(byNewest),
+      venues: [...theatreVenues.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)),
+    },
     dramaSchools: {
       productions: schoolProductions.sort(byNewest),
       schools: [...schools.values()]

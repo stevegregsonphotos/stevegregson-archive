@@ -105,6 +105,7 @@ export async function revalidateProductionContent(
   revalidatePath("/sitemap.xml");
   // Pages whose counts and lists come from the archive.
   revalidatePath("/commissions");
+  revalidatePath("/for-producers");
   revalidatePath("/drama-school-photography");
   revalidatePath("/opera-photography");
   revalidatePath("/people");

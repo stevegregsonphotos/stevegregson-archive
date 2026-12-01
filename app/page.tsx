@@ -173,7 +173,17 @@ export default async function Home() {
             whose work includes productions at the Young Vic, Kiln Theatre,
             Orange Tree Theatre and in the West End.
           </p>
-</div>
+
+          <div className="hero-actions">
+            <Link href="/contact" className="hero-action hero-action--primary">
+              Check a date
+            </Link>
+
+            <Link href="/archive" className="hero-action">
+              See 500+ productions
+            </Link>
+          </div>
+        </div>
 
         <div className="hero-footer">
           <div className="hero-categories">
@@ -202,6 +212,33 @@ export default async function Home() {
             />
           </a>
         </div>
+      </section>
+
+      <section
+        className="homepage-facts"
+        aria-label="At a glance"
+      >
+        <dl>
+          <div>
+            <dt>Productions photographed</dt>
+            <dd>500+</dd>
+          </div>
+
+          <div>
+            <dt>To your press pack, when agreed</dt>
+            <dd>24 hours</dd>
+          </div>
+
+          <div>
+            <dt>To the full edited set</dt>
+            <dd>&lt; 5 days</dd>
+          </div>
+
+          <div>
+            <dt>Shutter at every dress rehearsal</dt>
+            <dd>Silent</dd>
+          </div>
+        </dl>
       </section>
 
                   <section
@@ -343,10 +380,9 @@ export default async function Home() {
         aria-label="Professional credentials"
       >
         <div>
-          <span>Professional accreditation</span>
+          <span>Fellowship</span>
           <p>
-            Qualified &amp; endorsed by the British Institute of
-            Professional Photography
+            Fellow of the Royal Society of Arts (FRSA)
           </p>
         </div>
 
@@ -355,6 +391,14 @@ export default async function Home() {
           <p>
             Award-winning theatrical photography recognised by the
             Federation of European Photographers
+          </p>
+        </div>
+
+        <div className="homepage-credentials-minor">
+          <span>Professional accreditation</span>
+          <p>
+            Licentiate of the British Institute of Professional
+            Photography (LBIPP)
           </p>
         </div>
       </section>
@@ -368,10 +412,17 @@ export default async function Home() {
           <span>Striking Photography.</span>
         </h2>
 
-        <Link href="/contact">
-          <span>Start a conversation</span>
-          <span aria-hidden="true">→</span>
-        </Link>
+        <div className="homepage-enquiry-links">
+          <Link href="/contact">
+            <span>Check a date</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+
+          <Link href="/for-producers">
+            <span>For producers &amp; marketing teams</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </section>
     </main>
   );

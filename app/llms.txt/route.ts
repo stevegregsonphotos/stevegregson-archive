@@ -30,6 +30,7 @@ export async function GET() {
 - [Production photography](${SITE}/selected-work): performance and dress rehearsal photography
 - [Rehearsal & backstage photography](${SITE}/rehearsals)
 - [Marketing & PR photography](${SITE}/marketing-pr): campaign, poster and press images
+- [Theatre photography for producers](${SITE}/for-producers): press images within 24 hours, campaign and production photography for producers, theatres and marketing teams
 - [Drama school photography](${SITE}/drama-school-photography): showcases and graduating-year productions
 - [Opera photography](${SITE}/opera-photography)
 

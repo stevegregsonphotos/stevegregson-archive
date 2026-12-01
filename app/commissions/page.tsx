@@ -314,6 +314,9 @@ export default async function CommissionsPage() {
             <a className="dir-label" href="#questions">
               How it works &amp; FAQs
             </a>
+            <Link className="dir-label" href="/for-producers">
+              For producers →
+            </Link>
           </div>
         </div>
       </section>
