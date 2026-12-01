@@ -1,6 +1,6 @@
 # Steve Gregson Archive — Project Status (handover)
 
-Last updated: 1 December 2026, 14:20 (London)
+Last updated: 1 December 2026, 14:30 (London)
 
 This is the short handover a new chat should read first. Keep it short:
 it is read at the start of every chat, so length costs usage. Older, longer
@@ -119,8 +119,8 @@ cost an extra Vercel build.
 
 ## Waiting / in progress
 
-- **ON TEST BRANCH 1 Dec (waiting for "go live"): homepage selling points +
-  new /for-producers page.** From the design review (canvas
+- **LIVE 1 Dec ~14:30: homepage selling points + new /for-producers page**
+  (Steve checked the preview on desktop, iPhone 16 Pro Max and iPhone SE). From the design review (canvas
   https://claude.ai/artifact/DGpi1VdHWVfHZHGi5YVYVn, Steve approved the
   "Homepage — proposed changes" mockup). Homepage (`app/page.tsx`,
   globals.css): hero buttons "Check a date" (/contact) + "See 500+
