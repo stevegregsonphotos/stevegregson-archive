@@ -119,8 +119,8 @@ cost an extra Vercel build.
 
 ## Waiting / in progress
 
-- **ON TEST BRANCH 3 Dec (waiting for "go live"): let the database sleep
-  when nobody's looking.** Steve queried the Nov Neon bill ($11.51; 90
+- **LIVE 3 Dec ~08:15: let the database sleep when nobody's looking**
+  (Steve said go live; no Mac restart needed). Steve queried the Nov Neon bill ($11.51; 90
   CU-h). Vercel › Storage usage graph: ~4.4 CU-h/day to 14 Nov, ~2/day
   14–30 Nov, ~1/day in Dec after his Mac restart (≈30/month). DB still on
   Neon **Launch** (paid). Free plan (100 CU-h, 1 GB) would cover it, but
@@ -133,21 +133,20 @@ cost an extra Vercel build.
   Consolidated proofing refresh (30 s). Mac `--pause-watch` now asks
   Backstage `pause-check` every 15 min (was every minute, which kept the
   DB awake all through a pause); Backstage Resume note says "within 15
-  minutes". Mac picks this up via daily self-update after go live. tsc +
+  minutes". Mac picks this up via its daily self-update. tsc +
   eslint clean; zsh not available here to syntax-check agent.zsh.
   Backblaze B2 + Cloudflare R2 sizes NOT checked: both need Steve to sign
   in (Chrome had no session). Neon storage is 0.13 GB (5 cents/month).
 
-- **ON TEST BRANCH 1 Dec (waiting for "go live"): duplicate production page
-  titles.** Monthly health check found 4 pairs with identical titles (same
+- **LIVE 1 Dec ~14:45: duplicate production page titles fixed.** Monthly health check found 4 pairs with identical titles (same
   show, same venue, different years). `distinguishedProductionTitle()` in
   `app/productions/[slug]/page.tsx` adds the year (or month + year if both
   are the same year) to the title, only when another production has the
   same title + venue. Steve wrote the fix. Pages affected: black-box +
   black-box-guildhall-…-november-2023; the-dance-show-artsed-march-2025 +
   …-march-2023; dance-show-artsed-march-2022 + …-july-2021; a-sherlock-carol
-  + a-sherlock-carol-marylebone-theatre-november-2024. After go live: check
-  those 8 titles on live.
+  + a-sherlock-carol-marylebone-theatre-november-2024. Checked all 8 titles on
+  live after go live.
 
 - **LIVE 1 Dec ~14:30: homepage selling points + new /for-producers page**
   (Steve checked the preview on desktop, iPhone 16 Pro Max and iPhone SE). From the design review (canvas
