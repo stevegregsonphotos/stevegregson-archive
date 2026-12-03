@@ -100,7 +100,8 @@ fi
 # `agent.zsh --pause-until <epoch>` (0 = until resumed) stops uploads straight
 # away so the connection is free (e.g. to send a transfer); `--resume` starts
 # them again. While paused, a small watcher (`--pause-watch`) checks every
-# minute whether the time is up or Resume was pressed in Backstage.
+# minute whether the time is up, and every 15 minutes whether Resume was
+# pressed in Backstage (so a long pause lets the database sleep).
 PAUSE_FILE="$SUPPORT/paused"
 WATCH_PID="$SUPPORT/pause-watch.pid"
 UPLOADER="gui/$(id -u)/com.stevegregson.storage"
@@ -162,7 +163,11 @@ if [[ "$1" == "--pause-watch" ]]; then
       exit 0
     fi
     # Resume pressed in Backstage? (also tells Backstage the Mac is still here)
-    if [[ -n "$SERVER" && -n "$tok" ]]; then
+    # Asked every 15 minutes, not every minute: each question wakes the
+    # website's database, which only sleeps (and stops costing) after 5
+    # quiet minutes. The pause's own end time is still checked every minute.
+    (( watch_ticks = ${watch_ticks:-0} + 1 ))
+    if [[ -n "$SERVER" && -n "$tok" ]] && (( watch_ticks == 1 || watch_ticks % ${SGS_WATCH_ASK_EVERY:-15} == 0 )); then
       reply=$(curl -sS --max-time 20 -H "Authorization: Bearer $tok" -H "Content-Type: application/json" \
         -d '{"action":"pause-check"}' "$SERVER/api/mac" 2>/dev/null)
       if [[ "$reply" == *'"resume":true'* ]]; then

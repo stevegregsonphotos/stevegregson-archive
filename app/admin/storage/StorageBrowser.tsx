@@ -17,6 +17,7 @@ import { downloadAsZip, prepareZip, type ZipFile } from "@/lib/transfers/zip-cli
 import Link from "next/link";
 import ShareDialog from "./ShareDialog";
 import { macBusyFor, macBusyText, type MacBusy } from "@/lib/mac/busy-client";
+import { shouldRefresh } from "@/lib/activity-client";
 import { shareApi, type AdminShare } from "./share-api";
 import {
   ChevronIcon,
@@ -256,12 +257,14 @@ export default function StorageBrowser() {
   // the folder on screen (shown as a warning above the files).
   useEffect(() => {
     let stopped = false;
-    const check = async () => {
+    const check = async (first = false) => {
+      // Skip while nobody is looking (each check wakes the database).
+      if (!first && !shouldRefresh()) return;
       const busy = await macBusyFor([listing.path], 0);
       if (!stopped) setMacBusy(busy);
     };
-    void check();
-    const timer = window.setInterval(check, 20000);
+    void check(true);
+    const timer = window.setInterval(() => void check(), 20000);
     return () => { stopped = true; window.clearInterval(timer); };
   }, [listing.path]);
 

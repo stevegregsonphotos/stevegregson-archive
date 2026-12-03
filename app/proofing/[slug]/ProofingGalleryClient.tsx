@@ -1,5 +1,6 @@
 "use client";
 
+import { shouldRefresh } from "@/lib/activity-client";
 import {
   useEffect,
   useMemo,
@@ -422,10 +423,7 @@ export default function ProofingGalleryClient({
     const intervalId =
       window.setInterval(
         () => {
-          if (
-            document.visibilityState ===
-            "visible"
-          ) {
+          if (shouldRefresh()) {
             void refreshDefinitiveSelection();
           }
         },

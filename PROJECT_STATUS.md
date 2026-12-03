@@ -1,6 +1,6 @@
 # Steve Gregson Archive — Project Status (handover)
 
-Last updated: 1 December 2026, 14:40 (London)
+Last updated: 3 December 2026, 08:15 (London)
 
 This is the short handover a new chat should read first. Keep it short:
 it is read at the start of every chat, so length costs usage. Older, longer
@@ -118,6 +118,25 @@ cost an extra Vercel build.
 - **X (Twitter) removed — LIVE 1 Nov:** taken out of the site's hidden profile lists (`SAME_AS` in `app/layout.tsx` and `/llms.txt`), and from the Google Business Profile social links (Google review pending). Steve doesn't use X and can't log in; don't add it back. Went live together with the three 29 Oct items below (People search, Mac folder fix, Storage folder Download), so those are LIVE too.
 
 ## Waiting / in progress
+
+- **ON TEST BRANCH 3 Dec (waiting for "go live"): let the database sleep
+  when nobody's looking.** Steve queried the Nov Neon bill ($11.51; 90
+  CU-h). Vercel › Storage usage graph: ~4.4 CU-h/day to 14 Nov, ~2/day
+  14–30 Nov, ~1/day in Dec after his Mac restart (≈30/month). DB still on
+  Neon **Launch** (paid). Free plan (100 CU-h, 1 GB) would cover it, but
+  Steve worries Transfers would stop if it ran out. **Decision: review
+  after the next bill (early Jan), then choose Launch vs Free.**
+  Safeguards: new `lib/activity-client.ts` `shouldRefresh()` = tab visible
+  AND mouse/keys/scroll/touch in the last 20 min. Used by MacProgress
+  (was visible-only), StorageBrowser's 20 s "still updating from your Mac"
+  check (was checking even in hidden tabs — a real leak), and the client
+  Consolidated proofing refresh (30 s). Mac `--pause-watch` now asks
+  Backstage `pause-check` every 15 min (was every minute, which kept the
+  DB awake all through a pause); Backstage Resume note says "within 15
+  minutes". Mac picks this up via daily self-update after go live. tsc +
+  eslint clean; zsh not available here to syntax-check agent.zsh.
+  Backblaze B2 + Cloudflare R2 sizes NOT checked: both need Steve to sign
+  in (Chrome had no session). Neon storage is 0.13 GB (5 cents/month).
 
 - **ON TEST BRANCH 1 Dec (waiting for "go live"): duplicate production page
   titles.** Monthly health check found 4 pairs with identical titles (same
@@ -619,8 +638,8 @@ cost an extra Vercel build.
   still upload instantly via WatchPaths). "Stale" thresholds 15 → 75 min
   (`StatusBar.swift`, MB_VERSION 5; `MacProgress.tsx`). Backstage Storage
   progress panel now checks every 60 s when the Mac is idle, 5 s only while
-  busy. After go live: Steve restarts his Mac once, then after a month moves
-  Neon to the Free plan (100 CU-hours/month) in Vercel › Storage.
+  busy. Steve restarted his Mac (by 3 Dec). Free plan decision: see the
+  3 Dec entry (review after the January bill).
 
 - **LIVE 10 Nov 15:06: downloads on each person's card in Proofing ›
   gallery › Selections** (Steve OK'd mockup, said go live). Steve asked if the gallery shows downloads: it

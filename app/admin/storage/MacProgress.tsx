@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "./mac-progress.module.css";
+import { shouldRefresh } from "@/lib/activity-client";
 
 // Upload progress from the Mac app (public/mac/agent.zsh sends it every
 // ~15 seconds while uploading, and at the end of every run).
@@ -148,7 +149,7 @@ function useMacProgress() {
     let lastFetch = 0;
     async function poll() {
       const due = Date.now() - lastFetch >= (busy ? BUSY_POLL_MS : IDLE_POLL_MS) - 500;
-      if (document.visibilityState === "visible" && due) {
+      if (shouldRefresh() && due) {
         lastFetch = Date.now();
         try {
           const list = await fetchProgress();
@@ -205,7 +206,7 @@ function ResumeButton({ id }: { id: string }) {
       setState("error");
     }
   }
-  if (state === "sent") return <p className={styles.note}>Starting again: your Mac picks this up within a minute.</p>;
+  if (state === "sent") return <p className={styles.note}>Starting again: your Mac picks this up within 15 minutes (or use Resume uploads now in its menu bar icon straight away).</p>;
   return (
     <div className={styles.resumeRow}>
       <button type="button" className={styles.resume} onClick={() => void resume()} disabled={state === "sending"}>
