@@ -6,7 +6,7 @@ import styles from "./mac-progress.module.css";
 import { shouldRefresh } from "@/lib/activity-client";
 
 // Upload progress from the Mac app (public/mac/agent.zsh sends it every
-// ~15 seconds while uploading, and at the end of every run).
+// ~60 seconds while uploading, and at the end of every run).
 
 type Pair = { files: number; bytes: number };
 type Status = {
@@ -87,7 +87,7 @@ function describe(mac: Mac, now: number) {
   const s = mac.status;
   const age = now - new Date(mac.receivedAt).getTime();
   const stale = age > STALE_MS;
-  // A mid-run report ("uploading", "checking"…) is refreshed every 15 seconds
+  // A mid-run report ("uploading", "checking"…) is refreshed every minute
   // while the Mac works. One older than 15 minutes is left over from a run
   // that has ended, so don't keep showing it as live progress.
   const leftover = !stale && age > RUN_REPORT_MAX_AGE_MS && (s.state === "uploading" || s.state === "checking" || s.state === "downloading" || s.state === "waiting");

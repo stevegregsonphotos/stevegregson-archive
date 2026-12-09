@@ -1,6 +1,6 @@
 # Steve Gregson Archive — Project Status (handover)
 
-Last updated: 9 December 2026, 18:35 (London)
+Last updated: 9 December 2026, 19:55 (London)
 
 This is the short handover a new chat should read first. Keep it short:
 it is read at the start of every chat, so length costs usage. Older, longer
@@ -118,6 +118,23 @@ cost an extra Vercel build.
 - **X (Twitter) removed — LIVE 1 Nov:** taken out of the site's hidden profile lists (`SAME_AS` in `app/layout.tsx` and `/llms.txt`), and from the Google Business Profile social links (Google review pending). Steve doesn't use X and can't log in; don't add it back. Went live together with the three 29 Oct items below (People search, Mac folder fix, Storage folder Download), so those are LIVE too.
 
 ## Waiting / in progress
+
+- **LIVE 9 Dec ~19:55: Vercel usage cut (Steve: "yes to both").** Hobby
+  30-day usage 9 Dec: Active CPU 3h28/4h (87%), ISR reads 840K/1M, Fast
+  Origin Transfer 7.98/10 GB, CDN requests 723K/1M — a pause would take
+  Transfers down. Observability (Hobby = last 12 h only): 24K requests, of
+  which **meta-webindexer 8.8K** (AI Traffic page) and `/api/mac` 8.4K (big
+  upload day), thumbs 1.4K, people pages 637 function runs. Fixes:
+  (1) **Vercel Firewall custom rule "Block Meta AI crawlers"** (Deny, User
+  Agent matches `meta-(webindexer|externalagent|externalfetcher)`), published
+  by Claude 19:50; facebookexternalhit (link previews) NOT blocked.
+  (2) `app/robots.ts` disallows the same three bots.
+  (3) agent.zsh sends mid-run status every 60 s (was 15 s).
+  CHECK in a few days: Usage page CPU/ISR reads/CDN should fall; Firewall ›
+  Overview should show Denied requests. Next candidates if still high: fewer
+  `/api/mac` calls per upload (presign+commit), Storage thumbs signed in the
+  listing instead of one function call each, menu-link prefetch
+  (/, /about, /contact, /archive, /selected-work each ~880/12 h).
 
 - **LIVE 9 Dec ~18:45 (Steve: "make the fixes and go live"): Transfers
   shortcut + "up to date" fix.** (1) Storage hands Transfers `returnPath` +

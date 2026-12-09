@@ -58,7 +58,7 @@ export async function macBusyFor(paths: string[], maxAgeMs = 15000): Promise<Mac
     const folders = new Set<string>();
     for (const mac of macs) {
       const received = new Date(mac.receivedAt).getTime();
-      // While the Mac is working it reports every 15 seconds, and it sends a
+      // While the Mac is working it reports every minute, and it sends a
       // final "all done" report when it finishes. A "still sending" report
       // older than 15 minutes is left over from a run that has ended (or the
       // Mac went to sleep), so it isn't trusted.

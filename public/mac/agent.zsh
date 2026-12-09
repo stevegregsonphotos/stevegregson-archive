@@ -246,7 +246,7 @@ md5_of() { md5 -q "$1" 2>/dev/null; }
 
 # ---- Progress report ------------------------------------------------------
 # status.json is read by the menu bar icon every couple of seconds; the same
-# report goes to Backstage › Storage › Mac app (at most every 15 seconds).
+# report goes to Backstage › Storage › Mac app (at most once a minute).
 zmodload zsh/datetime
 zmodload -F zsh/stat b:zstat     # fast file sizes/dates (no extra process per file)
 STATUS_FILE="$SUPPORT/status.json"
@@ -322,7 +322,9 @@ write_status() {
     [[ -z "$SGS_NO_STATUS_SEND" ]] && curl -sS --max-time 20 --retry 1 \
       -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
       --data-binary "{\"action\":\"status\",\"status\":$body}" "$SERVER/api/mac" >/dev/null 2>&1
-  elif [[ "$1" == now ]] || (( now - last_status_send >= 15 )); then
+  elif [[ "$1" == now ]] || (( now - last_status_send >= 60 )); then
+    # Once a minute is plenty for the progress bar (was every 15 s: thousands
+    # of calls on a big upload day, Vercel CPU at 87% of the free limit, Dec).
     last_status_send=$now
     [[ -z "$SGS_NO_STATUS_SEND" ]] && { api "{\"action\":\"status\",\"status\":$body}" >/dev/null 2>&1 &! }
   fi
