@@ -255,18 +255,29 @@ export default function StorageBrowser() {
 
   // Check every 20 seconds whether the Mac still has changes on the way for
   // the folder on screen (shown as a warning above the files).
+  // When the Mac finishes (e.g. old names cleared after a Bridge rename),
+  // reload the folder by itself so it never shows a stale list.
+  const wasBusyRef = useRef(false);
+  const selectedCountRef = useRef(0);
+  useEffect(() => { selectedCountRef.current = selected.length; }, [selected]);
   useEffect(() => {
     let stopped = false;
+    wasBusyRef.current = false;
     const check = async (first = false) => {
       // Skip while nobody is looking (each check wakes the database).
       if (!first && !shouldRefresh()) return;
       const busy = await macBusyFor([listing.path], 0);
-      if (!stopped) setMacBusy(busy);
+      if (stopped) return;
+      setMacBusy(busy);
+      if (wasBusyRef.current && !busy && mode === "files" && !searchResults && selectedCountRef.current === 0) {
+        void load(listing.path).catch(() => {});
+      }
+      wasBusyRef.current = Boolean(busy);
     };
     void check(true);
     const timer = window.setInterval(() => void check(), 20000);
     return () => { stopped = true; window.clearInterval(timer); };
-  }, [listing.path]);
+  }, [listing.path, load, mode, searchResults]);
 
   /** Before sending: warn if the Mac hasn't finished uploading changes to these items. */
   async function okToSend(items: Item[]) {

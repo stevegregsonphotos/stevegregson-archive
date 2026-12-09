@@ -119,23 +119,24 @@ cost an extra Vercel build.
 
 ## Waiting / in progress
 
-- **9 Dec: WAITING (not pushed, local commit only): Transfers "Back to
-  Storage" + "Send <next folder> next".** Steve sends Web then Full from
-  Storage and had to click back through folders. Storage now hands Transfers
-  `returnPath` + `itemPaths` with the selection. After a Storage send the
-  done panel (`SendProgressPanel`) offers one-click **Send "Full" next**
-  (folders beside the one sent, via storage GET of its parent; already-sent
-  ones skipped), which keeps recipient + message and swaps the folder name
-  in the title (`titleForNext`), plus **← Back to <show folder>**; the From
-  Storage chip has **Change** (back to that folder). tsc + eslint clean.
-  Push to the test branch with Steve's OK (show a screenshot first).
-- **9 Dec: "duplicates" in Puss In Boots Web (City Academy) were timing,
-  not a bug.** Steve renamed in Bridge (rename + metadata = new upload);
-  new names uploaded 17:5x–18:20, old copies trashed only at the END of
-  the run (18:26, "moved 805 old copies"). Checked Storage 18:33: Web 805,
-  all `Web-…`, no old names. Possible improvement: count pending old-copy
-  removals as "still updating" so the banner/menu bar doesn't say up to
-  date before the tidy step.
+- **LIVE 9 Dec ~18:45 (Steve: "make the fixes and go live"): Transfers
+  shortcut + "up to date" fix.** (1) Storage hands Transfers `returnPath` +
+  `itemPaths`. After a Storage send the done panel (`SendProgressPanel`)
+  offers **Send "Full" next** (folders beside the one sent; already-sent
+  skipped): lists ALL FILES of that folder and adds them as objectKeys (Steve
+  sends Select-all files, never the folder — cleaner for clients), keeps
+  recipient + message, swaps folder name in the title (`titleForNext`); plus
+  **← Back to <folder>**; From Storage chip has **Change**. (2) Puss In Boots
+  (City Academy) Web "duplicates" 9 Dec were timing: Bridge rename+metadata =
+  new uploads (to 18:20), old names trashed only at END of run (18:26), while
+  Backstage said "Everything is uploaded". Now agent.zsh counts old names
+  still to clear (`OLDBUSY`, `clearing`, `old_done`) into `busyFolders` +
+  `clearing`; state `tidying` instead of idle while any remain. MacProgress +
+  menu bar (MB_VERSION 7, StatusBar.swift — check log for the rebuild) say
+  "Clearing N old names from Storage". Storage page reloads the open folder
+  itself when the Mac stops being busy for it (only if nothing selected / no
+  search). zsh -n OK; counting logic tested with stubs; tsc/eslint/build
+  compile OK. Mac gets it via daily self-update or `install.sh --update`.
 
 - **LIVE 3 Dec ~08:15: let the database sleep when nobody's looking**
   (Steve said go live; no Mac restart needed). Steve queried the Nov Neon bill ($11.51; 90

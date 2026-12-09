@@ -403,12 +403,38 @@ export default function TransferWorkspace({ initialTransfers, knownEmails: initi
     }
   }
 
-  /** One click: the next folder goes in, same recipient/message, title adjusted. */
-  function sendNextFolder(folder: StorageFolder) {
+  /**
+   * One click: every file in the next folder goes in (like Select all in
+   * Storage — Steve sends the files, not the folder, so the client gets a
+   * clean list), same recipient/message, title adjusted.
+   */
+  async function sendNextFolder(folder: StorageFolder) {
     const fromName = nextFolders?.fromName ?? "";
-    const parent = parentOf(folder.path);
-    setArchiveSelection({ objectKeys: [], folderPaths: [folder.path] });
-    setStorageOrigin({ returnPath: parent, itemPaths: [folder.path] });
+    setProgress("Getting the files in “" + folder.name + "”…");
+    const files: { path: string; objectKey: string }[] = [];
+    try {
+      let cursor = "";
+      for (let page = 0; page < 100; page += 1) {
+        const response = await fetch(
+          "/api/admin/storage?path=" + encodeURIComponent(folder.path) + (cursor ? "&cursor=" + encodeURIComponent(cursor) : ""),
+          { cache: "no-store" },
+        );
+        const data = await response.json() as { ok?: boolean; message?: string; listing?: { files?: { path: string; objectKey: string }[]; nextCursor?: string } };
+        if (!data.ok) throw new Error(data.message || "Storage couldn't list that folder.");
+        files.push(...(data.listing?.files ?? []));
+        cursor = data.listing?.nextCursor || "";
+        if (!cursor) break;
+      }
+    } catch (error) {
+      setProgress((error instanceof Error ? error.message : "Storage couldn't list that folder.") + " Use Back to Storage instead.");
+      return;
+    }
+    if (!files.length) {
+      setProgress("“" + folder.name + "” has no files in it. Use Back to Storage instead.");
+      return;
+    }
+    setArchiveSelection({ objectKeys: files.map((file) => file.objectKey), folderPaths: [] });
+    setStorageOrigin({ returnPath: folder.path, itemPaths: files.map((file) => file.path) });
     setTitle(titleForNext(lastSendRef.current.title, fromName, folder.name));
     setMessage(lastSendRef.current.message);
     setBackgroundPicks([]);

@@ -85,6 +85,6 @@ export function macBusyText(busy: MacBusy) {
   const status = busy.paused
     ? " Uploads are paused on your Mac, so they won't arrive until you resume."
     : "";
-  return "Your Mac is still sending changes to " + where + ": " + what + " not in Storage yet (new exports, edits or renames)." + status +
+  return "Your Mac is still sending changes to " + where + ": " + what + " still to update in Storage (new exports, edits, renames, or old names still to clear)." + status +
     " Wait until it says everything's uploaded before sending, or the client may get old names or metadata.";
 }

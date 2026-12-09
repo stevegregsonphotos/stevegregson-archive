@@ -261,6 +261,17 @@ PAUSED=false; PAUSED_UNTIL=0
 typeset -a too_big RECENT        # RECENT: "epoch<TAB>path", newest last
 typeset -A JOB_REL
 typeset -A BUSY          # folder -> files in it still to upload (for Backstage's "still updating" warning)
+typeset -A OLDBUSY       # folder -> old names (renamed/deleted on the Mac) still to clear from Storage
+clearing=0               # how many of those are left
+
+# One old name is dealt with (moved, trashed or kept): count it off.
+old_done() {
+  local d="${1:h}"
+  (( ${OLDBUSY[$d]:-0} > 0 )) || return 0
+  if (( OLDBUSY[$d] > 1 )); then (( OLDBUSY[$d]-- )); else unset "OLDBUSY[$d]"; fi
+  (( clearing > 0 )) && (( clearing-- ))
+  return 0
+}
 
 # Files uploaded but still on this Mac, and when the next one is due to clear.
 onmac_stats() {
@@ -293,9 +304,14 @@ write_status() {
   body+=",\"paused\":$PAUSED,\"pausedUntil\":$PAUSED_UNTIL"
   # Folders with changes still waiting to reach Storage, so Backstage can
   # warn before Steve sends one of them to a client.
+  # Old names still to clear count too: until they're gone, the folder in
+  # Storage holds both old and new names (9 Dec, Puss In Boots Web).
   local bf="" bsep="" bd
-  for bd in ${(k)BUSY}; do bf+="$bsep{\"path\":\"$(json_escape "$bd")\",\"files\":${BUSY[$bd]}}"; bsep=","; done
-  body+=",\"busyFolders\":[$bf]"
+  local -A allbusy
+  for bd in ${(k)BUSY}; do (( allbusy[$bd] += BUSY[$bd] )); done
+  for bd in ${(k)OLDBUSY}; do (( allbusy[$bd] += OLDBUSY[$bd] )); done
+  for bd in ${(k)allbusy}; do bf+="$bsep{\"path\":\"$(json_escape "$bd")\",\"files\":${allbusy[$bd]}}"; bsep=","; done
+  body+=",\"busyFolders\":[$bf],\"clearing\":$clearing"
   body+=",\"freed\":{\"files\":$freed,\"bytes\":$freed_bytes},\"server\":\"$(json_escape "$SERVER")\"}"
   print -r -- "$body" > "$STATUS_FILE.tmp" && mv -f "$STATUS_FILE.tmp" "$STATUS_FILE"
   if [[ "$1" == final ]]; then
@@ -543,7 +559,7 @@ install_quick_actions() {
 # Built here from StatusBar.swift with Apple's free developer tools (the
 # same ones git uses), so there's nothing to buy or sign. It just reads
 # status.json. Bump MB_VERSION to rebuild it after StatusBar.swift changes.
-MB_VERSION=6
+MB_VERSION=7
 MB_LABEL="com.stevegregson.storage.menubar"
 MB_APP="$HOME/Applications/Steve Gregson Storage Progress.app"
 install_menubar() {
@@ -803,6 +819,7 @@ collect() {
           if [[ -z "${DIRMAP[$od]}" ]]; then DIRMAP[$od]=$nd
           elif [[ "${DIRMAP[$od]}" != "$nd" ]]; then DIRMAP[$od]="!"; fi
         fi
+        old_done "${f[6]}"
         forget "${f[6]}"
         (( moved++ ))
         (( moved_bytes += f[2] ))
@@ -856,8 +873,13 @@ upload_pass() {
   # a new file with the same contents is the same photo renamed/moved.
   BUSY=()
   GONE_BY_KEY=()
+  OLDBUSY=(); clearing=0
   for r in ${(k)S_SIZE}; do
-    [[ -f "$ROOT/$r" || -z "${S_MD5[$r]}" ]] && continue
+    [[ -f "$ROOT/$r" ]] && continue
+    # Renamed/deleted on the Mac: its old name is still in Storage until the
+    # tidy step after the uploads, so the folder isn't finished yet.
+    (( OLDBUSY[${r:h}]++ )); (( clearing++ ))
+    [[ -z "${S_MD5[$r]}" ]] && continue
     GONE_BY_KEY[${S_SIZE[$r]}:${S_MD5[$r]}]=$r
   done
   STATUS_STATE="checking"
@@ -893,6 +915,7 @@ upload_pass() {
   for size in $c_size; do (( plan_bytes += size )); done
   if (( ${#c_rel} > 0 )); then STATUS_STATE="uploading"
   elif (( pending > 0 )); then STATUS_STATE="waiting"
+  elif (( clearing > 0 )); then STATUS_STATE="tidying"
   else STATUS_STATE="idle"
   fi
   write_status now
@@ -1266,9 +1289,10 @@ for rel in ${(k)S_SIZE}; do
     gone_list+=("$rel")
     TOUCHED[${rel:h}]=1
   else
-    forget "$rel"; (( gone_kept++ ))
+    old_done "$rel"; forget "$rel"; (( gone_kept++ ))
   fi
 done
+write_status now
 (( gone_kept > 0 )) && log "$gone_kept uploaded file(s) are gone from the Mac along with everything else in their folder; Storage keeps them."
 mirror_gone() {
   local n=${#gone_list} i rel body sep reply trashed=0
@@ -1285,7 +1309,7 @@ mirror_gone() {
       break   # offline: keep them tracked and try next run
     fi
     (( trashed += $(jget "$reply" trashed) ))
-    for rel in "${(@)gone_list[i,i+24]}"; do forget "$rel"; done
+    for rel in "${(@)gone_list[i,i+24]}"; do old_done "$rel"; forget "$rel"; done
     touch "$LOCK" 2>/dev/null
     write_status
   done
@@ -1293,6 +1317,9 @@ mirror_gone() {
     log "Renamed or deleted on the Mac: moved $trashed old cop$( (( trashed == 1 )) && print -n y || print -n ies) to Storage's Deleted files (restorable for 30 days)."
   fi
   save_state
+  # Old names are dealt with (or wait for next run if offline): send the news now.
+  (( clearing == 0 )) && OLDBUSY=()
+  write_status now
 }
 mirror_gone
 

@@ -40,7 +40,7 @@ export default function SendProgressPanel({
   storagePlace?: string;
   /** Folders beside the one just sent (e.g. Full after Web). */
   nextFolders?: { name: string; path: string }[];
-  onSendNext?: (folder: { name: string; path: string }) => void;
+  onSendNext?: (folder: { name: string; path: string }) => void | Promise<void>;
 }) {
   const [copied, setCopied] = useState(false);
   const shown = Math.max(0, Math.min(100, percent ?? 0));
@@ -100,7 +100,7 @@ export default function SendProgressPanel({
         <div className={styles.panelNext}>
           <span>Send the next folder to the same people:</span>
           {nextFolders.map((folder) => (
-            <button key={folder.path} type="button" className={styles.sendButton + " " + styles.panelAgain} onClick={() => onSendNext(folder)}>
+            <button key={folder.path} type="button" className={styles.sendButton + " " + styles.panelAgain} onClick={() => void onSendNext(folder)}>
               Send “{folder.name}” next
             </button>
           ))}

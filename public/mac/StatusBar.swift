@@ -30,6 +30,7 @@ struct Report {
     var done = Count()
     var failed = 0
     var waiting = 0
+    var clearing = 0         // old names (renamed on the Mac) still to clear from Storage
     var tooBig = 0
     var checked = 0
     var down = Count()       // being brought back from Storage
@@ -64,6 +65,7 @@ func readReport() -> Report? {
     r.done = count(json["done"])
     r.failed = Int(number(json["failed"]))
     r.waiting = Int(number(json["waiting"]))
+    r.clearing = Int(number(json["clearing"]))
     r.tooBig = Int(number(json["tooBig"]))
     r.checked = Int(number(json["checked"]))
     let d = json["down"] as? [String: Any] ?? [:]
@@ -221,7 +223,7 @@ final class StatusController: NSObject, NSMenuDelegate {
             } else if r.state == "uploading" && remaining.files > 0 {
                 badge = .up
                 title = " \(remaining.files)"
-            } else if r.state == "waiting" || r.waiting > 0 || r.state == "checking" {
+            } else if r.state == "waiting" || r.waiting > 0 || r.state == "checking" || r.clearing > 0 {
                 badge = .up
                 title = " …"
             } else if r.failed > 0 {
@@ -256,6 +258,7 @@ final class StatusController: NSObject, NSMenuDelegate {
         }
         if r.state == "checking" { return "Checking for new files… (\(r.checked) so far)" }
         if r.state == "waiting" || r.waiting > 0 { return "Waiting for files to finish copying in" }
+        if r.clearing > 0 { return "Clearing \(plural(r.clearing, "old name")) from Storage" }
         if r.state == "tidying" { return "Checking files to clear from this Mac" }
         return "Everything is uploaded"
     }

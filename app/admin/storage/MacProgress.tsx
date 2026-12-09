@@ -26,6 +26,8 @@ type Status = {
   offloadDays: number;
   paused?: boolean;
   pausedUntil?: number;
+  /** Old names (renamed/deleted on the Mac) still to clear from Storage. */
+  clearing?: number;
 };
 type Mac = { id: string; name: string; receivedAt: string; status: Status };
 
@@ -113,6 +115,9 @@ function describe(mac: Mac, now: number) {
     tone = "busy";
   } else if (s.state === "downloading" && s.down && s.down.files > s.down.doneFiles) {
     headline = "Bringing back " + plural(s.down.files - s.down.doneFiles, "file") + " from Storage · " + bytes(Math.max(0, s.down.bytes - s.down.doneBytes)) + " left";
+    tone = "busy";
+  } else if ((s.clearing ?? 0) > 0 && (s.state === "tidying" || s.state === "idle" || s.state === "uploading")) {
+    headline = "Clearing " + plural(s.clearing ?? 0, "old name") + " from Storage";
     tone = "busy";
   } else if (s.state === "checking") {
     headline = "Checking for new files" + (s.checked ? " (" + s.checked.toLocaleString("en-GB") + " so far)" : "") + "…";
