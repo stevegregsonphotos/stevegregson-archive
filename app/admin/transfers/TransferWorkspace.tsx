@@ -30,19 +30,47 @@ const PICK_PAGE_SIZE = 40;
 const ARCHIVE_SELECTION_KEY = "backstage-transfer-archive-selection";
 const EMPTY_SELECTION = { objectKeys: [] as string[], folderPaths: [] as string[] };
 
-function readArchiveSelection() {
-  if (typeof window === "undefined") return EMPTY_SELECTION;
+type StorageOrigin = { returnPath: string; itemPaths: string[] };
+type StorageFolder = { name: string; path: string };
+
+const strings = (value: unknown) => Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
+
+function readArchiveSelection(): { objectKeys: string[]; folderPaths: string[]; origin: StorageOrigin | null } {
+  if (typeof window === "undefined") return { ...EMPTY_SELECTION, origin: null };
   try {
     const raw = sessionStorage.getItem(ARCHIVE_SELECTION_KEY);
-    if (!raw) return EMPTY_SELECTION;
-    const parsed = JSON.parse(raw) as { objectKeys?: unknown; folderPaths?: unknown };
+    if (!raw) return { ...EMPTY_SELECTION, origin: null };
+    const parsed = JSON.parse(raw) as { objectKeys?: unknown; folderPaths?: unknown; returnPath?: unknown; itemPaths?: unknown };
     return {
-      objectKeys: Array.isArray(parsed.objectKeys) ? parsed.objectKeys.filter((v): v is string => typeof v === "string") : [],
-      folderPaths: Array.isArray(parsed.folderPaths) ? parsed.folderPaths.filter((v): v is string => typeof v === "string") : [],
+      objectKeys: strings(parsed.objectKeys),
+      folderPaths: strings(parsed.folderPaths),
+      origin: typeof parsed.returnPath === "string" ? { returnPath: parsed.returnPath, itemPaths: strings(parsed.itemPaths) } : null,
     };
   } catch {
-    return EMPTY_SELECTION;
+    return { ...EMPTY_SELECTION, origin: null };
   }
+}
+
+const tidyPath = (path: string) => path.replace(/^\/+|\/+$/g, "");
+const parentOf = (path: string) => tidyPath(path).split("/").slice(0, -1).join("/");
+const lastPart = (path: string) => tidyPath(path).split("/").pop() || "";
+
+/**
+ * The folder a Storage send came from: the folder itself if one folder was
+ * sent, otherwise the folder the chosen files sit in (e.g. ".../Web").
+ */
+function sentFolderOf(origin: StorageOrigin, folderPaths: string[]) {
+  if (folderPaths.length === 1 && origin.itemPaths.length === 1) return tidyPath(folderPaths[0]);
+  const parents = [...new Set(origin.itemPaths.map(parentOf))];
+  return parents.length === 1 ? parents[0] : tidyPath(origin.returnPath);
+}
+
+/** "Web - Frozen" → "Full - Frozen" when moving on from the Web folder to Full. */
+function titleForNext(title: string, fromName: string, toName: string) {
+  if (!title || !fromName) return title;
+  const escaped = fromName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp("(^|[^A-Za-z0-9])" + escaped + "(?=$|[^A-Za-z0-9])", "i");
+  return pattern.test(title) ? title.replace(pattern, (_m, lead: string) => lead + toName) : title;
 }
 
 function clearArchiveSelection() {
@@ -66,6 +94,15 @@ export default function TransferWorkspace({ initialTransfers, knownEmails: initi
   const [knownEmails, setKnownEmails] = useState(initialKnownEmails);
   const [queue, setQueue] = useState<QueuedFile[]>([]);
   const [archiveSelection, setArchiveSelection] = useState<{ objectKeys: string[]; folderPaths: string[] }>(EMPTY_SELECTION);
+  // Where in Storage this send came from (for "Back to Storage").
+  const [storageOrigin, setStorageOrigin] = useState<StorageOrigin | null>(null);
+  // After a Storage send: the folders next to the one just sent (e.g. Full
+  // after Web), offered as one-click "Send … next".
+  const [nextFolders, setNextFolders] = useState<{ fromName: string; folders: StorageFolder[] } | null>(null);
+  // Storage folders already sent from this page, so they aren't offered again.
+  const sentFoldersRef = useRef<Set<string>>(new Set());
+  // Kept from the last send, so "Send … next" can reuse it.
+  const lastSendRef = useRef<{ title: string; message: string }>({ title: "", message: "" });
   const [recipient, setRecipient] = useState("");
   const [senderEmail, setSenderEmail] = useState("info@stevegregson.com");
   const [title, setTitle] = useState("");
@@ -101,7 +138,10 @@ export default function TransferWorkspace({ initialTransfers, knownEmails: initi
   useEffect(() => {
     const selection = readArchiveSelection();
     if (!selection.objectKeys.length && !selection.folderPaths.length) return;
-    const timer = window.setTimeout(() => setArchiveSelection(selection), 0);
+    const timer = window.setTimeout(() => {
+      setArchiveSelection({ objectKeys: selection.objectKeys, folderPaths: selection.folderPaths });
+      if (selection.origin) setStorageOrigin(selection.origin);
+    }, 0);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -294,6 +334,10 @@ export default function TransferWorkspace({ initialTransfers, knownEmails: initi
         email?: { sent: number; failed: string[]; previewSuppressed: boolean };
       }>({ action: "finalize", transferId });
       transferId = "";
+      lastSendRef.current = { title: sendTitle, message };
+      if (storageOrigin && (archiveSelection.objectKeys.length || archiveSelection.folderPaths.length)) {
+        void findNextFolders(storageOrigin, archiveSelection.folderPaths);
+      }
       setResultUrl(finish.publicUrl);
       clearQueue(); removeArchiveSelection(); setBackgroundPicks([]); setTitle(""); setMessage(""); setPassword("");
       setOutcome({ tone: finish.email?.failed.length ? "warn" : "done", title: sendTitle });
@@ -337,7 +381,44 @@ export default function TransferWorkspace({ initialTransfers, knownEmails: initi
     setOutcome(null);
     setProgress("");
     setResultUrl("");
+    setNextFolders(null);
   }
+
+  /** After sending e.g. ".../Web", list the folders beside it (".../Full"). */
+  async function findNextFolders(origin: StorageOrigin, folderPaths: string[]) {
+    setNextFolders(null);
+    const sent = sentFolderOf(origin, folderPaths);
+    if (!sent) return;
+    sentFoldersRef.current.add(sent);
+    try {
+      const response = await fetch("/api/admin/storage?path=" + encodeURIComponent(parentOf(sent)), { cache: "no-store" });
+      const data = await response.json() as { ok?: boolean; listing?: { folders?: StorageFolder[] } };
+      const folders = (data.ok ? data.listing?.folders ?? [] : [])
+        .filter((folder) => !sentFoldersRef.current.has(tidyPath(folder.path)))
+        .sort((a, b) => a.name.localeCompare(b.name, "en-GB", { numeric: true, sensitivity: "base" }))
+        .slice(0, 4);
+      setNextFolders({ fromName: lastPart(sent), folders });
+    } catch {
+      // Just no shortcut; "Back to Storage" still works.
+    }
+  }
+
+  /** One click: the next folder goes in, same recipient/message, title adjusted. */
+  function sendNextFolder(folder: StorageFolder) {
+    const fromName = nextFolders?.fromName ?? "";
+    const parent = parentOf(folder.path);
+    setArchiveSelection({ objectKeys: [], folderPaths: [folder.path] });
+    setStorageOrigin({ returnPath: parent, itemPaths: [folder.path] });
+    setTitle(titleForNext(lastSendRef.current.title, fromName, folder.name));
+    setMessage(lastSendRef.current.message);
+    setBackgroundPicks([]);
+    setPickPage(0);
+    backToForm();
+  }
+
+  const storageHref = storageOrigin
+    ? "/admin/storage" + (storageOrigin.returnPath ? "?path=" + encodeURIComponent(storageOrigin.returnPath) : "")
+    : "";
 
   return (
     <main className={styles.page + (showStrip ? " " + styles.withStrip : "")}>
@@ -395,6 +476,10 @@ export default function TransferWorkspace({ initialTransfers, knownEmails: initi
                 recipients={sentToText}
                 resultUrl={resultUrl}
                 onReset={backToForm}
+                storageHref={storageHref}
+                storagePlace={storageOrigin ? lastPart(storageOrigin.returnPath) || "Storage" : ""}
+                nextFolders={nextFolders?.folders ?? []}
+                onSendNext={sendNextFolder}
               />
             </div>
           ) : (<>
@@ -427,6 +512,7 @@ export default function TransferWorkspace({ initialTransfers, knownEmails: initi
             {(archiveSelection.objectKeys.length > 0 || archiveSelection.folderPaths.length > 0) && (
               <div className={styles.chip}>
                 <span><strong>From Storage</strong> {archiveSelection.objectKeys.length} files · {archiveSelection.folderPaths.length} folders</span>
+                {storageHref ? <a href={storageHref}>Change</a> : null}
                 <button type="button" onClick={removeArchiveSelection}>Remove</button>
               </div>
             )}

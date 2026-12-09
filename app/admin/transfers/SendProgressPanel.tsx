@@ -21,6 +21,10 @@ export default function SendProgressPanel({
   recipients,
   resultUrl,
   onReset,
+  storageHref = "",
+  storagePlace = "",
+  nextFolders = [],
+  onSendNext,
 }: {
   state: SendPanelState;
   /** null = still getting ready (ring spins). */
@@ -31,6 +35,12 @@ export default function SendProgressPanel({
   recipients: string;
   resultUrl: string;
   onReset: () => void;
+  /** Set when the files came from Storage: link back to that folder. */
+  storageHref?: string;
+  storagePlace?: string;
+  /** Folders beside the one just sent (e.g. Full after Web). */
+  nextFolders?: { name: string; path: string }[];
+  onSendNext?: (folder: { name: string; path: string }) => void;
 }) {
   const [copied, setCopied] = useState(false);
   const shown = Math.max(0, Math.min(100, percent ?? 0));
@@ -86,10 +96,30 @@ export default function SendProgressPanel({
         </div>
       ) : null}
 
+      {state === "done" && nextFolders.length && onSendNext ? (
+        <div className={styles.panelNext}>
+          <span>Send the next folder to the same people:</span>
+          {nextFolders.map((folder) => (
+            <button key={folder.path} type="button" className={styles.sendButton + " " + styles.panelAgain} onClick={() => onSendNext(folder)}>
+              Send “{folder.name}” next
+            </button>
+          ))}
+        </div>
+      ) : null}
+
       {state !== "sending" ? (
-        <button type="button" className={styles.sendButton + " " + styles.panelAgain} onClick={onReset}>
-          {state === "done" ? "Send another" : resultUrl ? "Back to Send files" : "Back to try again"}
-        </button>
+        <div className={styles.panelActions}>
+          <button
+            type="button"
+            className={(state === "done" && nextFolders.length ? styles.panelLink : styles.sendButton + " " + styles.panelAgain)}
+            onClick={onReset}
+          >
+            {state === "done" ? "Send another" : resultUrl ? "Back to Send files" : "Back to try again"}
+          </button>
+          {storageHref ? (
+            <a className={styles.panelLink} href={storageHref}>← Back to {storagePlace || "Storage"}</a>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

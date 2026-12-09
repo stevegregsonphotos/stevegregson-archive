@@ -280,7 +280,10 @@
 }
 
 .chip button,
+.chip a,
 .linkButton {
+  margin-left: 0.6rem;
+  text-decoration: none;
   border: 0;
   padding: 0;
   background: none;
@@ -290,6 +293,7 @@
 }
 
 .chip button:hover,
+.chip a:hover,
 .linkButton:hover {
   color: var(--ink);
   text-decoration: underline;
@@ -1022,4 +1026,45 @@
 .masked {
   -webkit-text-security: disc;
   text-security: disc;
+}
+
+/* After a Storage send: "Send “Full” next" + Back to Storage */
+.panelNext {
+  width: 100%;
+  margin-top: 1.1rem;
+  display: grid;
+  gap: 0.5rem;
+  text-align: center;
+}
+.panelNext span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.panelNext .panelAgain {
+  margin-top: 0;
+}
+.panelActions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.panelLink {
+  margin-top: 0.9rem;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.panelLink:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.panelActions .panelLink + .panelLink {
+  margin-top: 0;
 }

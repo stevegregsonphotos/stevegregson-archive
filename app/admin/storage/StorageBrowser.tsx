@@ -564,17 +564,7 @@ export default function StorageBrowser() {
 
   async function sendSelection() {
     if (!selected.length) return;
-    if (!(await okToSend(selected))) return;
-    try {
-      sessionStorage.setItem("backstage-transfer-archive-selection", JSON.stringify({
-        objectKeys: selected.filter((i) => i.kind === "file").map((i) => i.objectKey),
-        folderPaths: selected.filter((i) => i.kind === "folder").map((i) => i.path),
-      }));
-    } catch {
-      setMessage("Your browser blocked passing the selection to Transfers.");
-      return;
-    }
-    window.location.assign("/admin/transfers?archive=1");
+    await sendSelectionFor(selected)();
   }
 
   // ---- Sorting & preview --------------------------------------------------
@@ -695,6 +685,9 @@ export default function StorageBrowser() {
         sessionStorage.setItem("backstage-transfer-archive-selection", JSON.stringify({
           objectKeys: items.filter((i) => i.kind === "file").map((i) => i.objectKey),
           folderPaths: items.filter((i) => i.kind === "folder").map((i) => i.path),
+          // Transfers uses these to offer "Back to Storage" and "Send <next folder>".
+          returnPath: listing.path,
+          itemPaths: items.map((i) => i.path),
         }));
         window.location.assign("/admin/transfers?archive=1");
       } catch {
