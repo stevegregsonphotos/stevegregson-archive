@@ -1,6 +1,6 @@
 # Steve Gregson Archive — Project Status (handover)
 
-Last updated: 3 December 2026, 08:15 (London)
+Last updated: 9 December 2026, 18:35 (London)
 
 This is the short handover a new chat should read first. Keep it short:
 it is read at the start of every chat, so length costs usage. Older, longer
@@ -118,6 +118,24 @@ cost an extra Vercel build.
 - **X (Twitter) removed — LIVE 1 Nov:** taken out of the site's hidden profile lists (`SAME_AS` in `app/layout.tsx` and `/llms.txt`), and from the Google Business Profile social links (Google review pending). Steve doesn't use X and can't log in; don't add it back. Went live together with the three 29 Oct items below (People search, Mac folder fix, Storage folder Download), so those are LIVE too.
 
 ## Waiting / in progress
+
+- **9 Dec: WAITING (not pushed, local commit only): Transfers "Back to
+  Storage" + "Send <next folder> next".** Steve sends Web then Full from
+  Storage and had to click back through folders. Storage now hands Transfers
+  `returnPath` + `itemPaths` with the selection. After a Storage send the
+  done panel (`SendProgressPanel`) offers one-click **Send "Full" next**
+  (folders beside the one sent, via storage GET of its parent; already-sent
+  ones skipped), which keeps recipient + message and swaps the folder name
+  in the title (`titleForNext`), plus **← Back to <show folder>**; the From
+  Storage chip has **Change** (back to that folder). tsc + eslint clean.
+  Push to the test branch with Steve's OK (show a screenshot first).
+- **9 Dec: "duplicates" in Puss In Boots Web (City Academy) were timing,
+  not a bug.** Steve renamed in Bridge (rename + metadata = new upload);
+  new names uploaded 17:5x–18:20, old copies trashed only at the END of
+  the run (18:26, "moved 805 old copies"). Checked Storage 18:33: Web 805,
+  all `Web-…`, no old names. Possible improvement: count pending old-copy
+  removals as "still updating" so the banner/menu bar doesn't say up to
+  date before the tidy step.
 
 - **LIVE 3 Dec ~08:15: let the database sleep when nobody's looking**
   (Steve said go live; no Mac restart needed). Steve queried the Nov Neon bill ($11.51; 90
