@@ -4,6 +4,7 @@ import {
 } from "@/lib/backstage-auth";
 
 import OpenAI from "openai";
+import { getVisionModel } from "@/lib/openai-vision-model";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,7 +16,7 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   const model =
-    process.env.OPENAI_VISION_MODEL?.trim() || "gpt-5";
+    getVisionModel();
   const enabled =
     process.env.BACKSTAGE_VISION_ENABLED === "true";
 

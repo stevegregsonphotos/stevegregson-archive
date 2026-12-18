@@ -20,6 +20,7 @@ import {
 import {
   getSelectedWorkImageUrl,
 } from "@/lib/selected-work-image-url";
+import { getVisionModel } from "@/lib/openai-vision-model";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -519,8 +520,7 @@ export async function POST(request: Request) {
     const response =
       await openai.responses.create({
         model:
-          process.env.OPENAI_VISION_MODEL?.trim() ||
-          "gpt-5",
+          getVisionModel(),
         reasoning: {
           effort: "low",
         },
@@ -589,8 +589,7 @@ export async function POST(request: Request) {
       image: context.originalFilename,
       metadata,
       model:
-        process.env.OPENAI_VISION_MODEL?.trim() ||
-        "gpt-5",
+        getVisionModel(),
     });
   } catch (error) {
     console.error(

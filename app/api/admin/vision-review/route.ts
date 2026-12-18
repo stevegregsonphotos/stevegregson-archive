@@ -11,6 +11,7 @@ import type {
   VisionReviewRequest,
   VisionReviewResponse,
 } from "@/lib/vision/schema";
+import { getVisionModel } from "@/lib/openai-vision-model";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -60,7 +61,7 @@ export async function POST(req: Request) {
     const prompt = createPrompt(body);
         const response = await openai.responses.create({
       model:
-        process.env.OPENAI_VISION_MODEL ?? "gpt-5",
+        getVisionModel(),
 
       input: [
         {

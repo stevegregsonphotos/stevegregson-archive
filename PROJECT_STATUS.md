@@ -1,6 +1,6 @@
 # Steve Gregson Archive — Project Status (handover)
 
-Last updated: 9 December 2026, 19:55 (London)
+Last updated: 18 December 2026, 13:55 (London)
 
 This is the short handover a new chat should read first. Keep it short:
 it is read at the start of every chat, so length costs usage. Older, longer
@@ -118,6 +118,17 @@ cost an extra Vercel build.
 - **X (Twitter) removed — LIVE 1 Nov:** taken out of the site's hidden profile lists (`SAME_AS` in `app/layout.tsx` and `/llms.txt`), and from the Google Business Profile social links (Google review pending). Steve doesn't use X and can't log in; don't add it back. Went live together with the three 29 Oct items below (People search, Mac folder fix, Storage folder Download), so those are LIVE too.
 
 ## Waiting / in progress
+
+- **ON TEST, waiting for "go live" (18 Dec): AI photo descriptions fixed.**
+  "Describe new photos with AI" failed with "404 model gpt-5 has been
+  deprecated" — OpenAI switched gpt-5 off on 11 Dec. New
+  `lib/openai-vision-model.ts` (`getVisionModel()`) is used by
+  vision/analyse-image, vision-review and openai-test; default is now
+  `gpt-6.2-sol` (OpenAI's named replacement) and any retired name in
+  Vercel's `OPENAI_VISION_MODEL` (gpt-5, -mini, -nano, o3…) is swapped
+  automatically, so Vercel settings needn't change. Settings page example
+  updated. Not tested against OpenAI (would cost); Steve to try one photo
+  on the preview. Scripts using `gpt-5.5` untouched (not retired).
 
 - **LIVE 9 Dec ~19:55: Vercel usage cut (Steve: "yes to both").** Hobby
   30-day usage 9 Dec: Active CPU 3h28/4h (87%), ISR reads 840K/1M, Fast

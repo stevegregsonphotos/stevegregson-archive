@@ -295,7 +295,7 @@ export default async function SettingsPage() {
               }}
             >
 {`OPENAI_API_KEY=your_actual_api_key_here
-OPENAI_VISION_MODEL=gpt-5
+OPENAI_VISION_MODEL=gpt-6.2-sol
 BACKSTAGE_VISION_ENABLED=true`}
             </pre>
 
