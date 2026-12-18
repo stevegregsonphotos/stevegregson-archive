@@ -119,7 +119,7 @@ cost an extra Vercel build.
 
 ## Waiting / in progress
 
-- **ON TEST, waiting for "go live" (18 Dec): AI photo descriptions fixed.**
+- **LIVE 18 Dec ~13:50 (Steve: "go live"): AI photo descriptions fixed.**
   "Describe new photos with AI" failed with "404 model gpt-5 has been
   deprecated" — OpenAI switched gpt-5 off on 11 Dec. New
   `lib/openai-vision-model.ts` (`getVisionModel()`) is used by
@@ -128,7 +128,7 @@ cost an extra Vercel build.
   Vercel's `OPENAI_VISION_MODEL` (gpt-5, -mini, -nano, o3…) is swapped
   automatically, so Vercel settings needn't change. Settings page example
   updated. Not tested against OpenAI (would cost); Steve to try one photo
-  on the preview. Scripts using `gpt-5.5` untouched (not retired).
+  on live. Scripts using `gpt-5.5` untouched (not retired).
 
 - **LIVE 9 Dec ~19:55: Vercel usage cut (Steve: "yes to both").** Hobby
   30-day usage 9 Dec: Active CPU 3h28/4h (87%), ISR reads 840K/1M, Fast
