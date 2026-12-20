@@ -134,6 +134,13 @@ cost an extra Vercel build.
   call; reverses the 1 Dec "a step smaller"). Not done (Steve didn't pick):
   headline, "Recent work for" still line, "What I shoot.", card numbers/
   descriptions, gold banner wording. tsc/eslint/build compile OK.
+  ADDED same preview (after a ChatGPT review Steve shared): homepage card
+  numbers 01/02/03 removed; "more than 400 productions" → "over 500" on
+  the About page (`app/about/page.tsx`) AND in the hidden site description
+  search engines read (`app/layout.tsx` JSON-LD). Still open, Steve's
+  wording to choose: About "Photography that understands the production—
+  not only the picture", gold banner line; smallest labels could be a bit
+  bigger/less faint.
 
 - **LIVE 18 Dec ~13:50 (Steve: "go live"): AI photo descriptions fixed.**
   "Describe new photos with AI" failed with "404 model gpt-5 has been

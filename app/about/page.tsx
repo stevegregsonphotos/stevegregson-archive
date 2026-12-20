@@ -88,7 +88,7 @@ export default async function AboutPage() {
               I am a London-based theatre photographer specialising in
               production photography. My work is shaped by over 25 years
               working in theatre and the performing arts, alongside more than
-              a decade working in education. I have photographed more than 400
+              a decade working in education. I have photographed over 500
               productions, and I am a Fellow of the Royal Society of Arts
               (FRSA) and a Licentiate of the British Institute of Professional
               Photography (LBIPP).

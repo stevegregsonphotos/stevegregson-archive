@@ -128,7 +128,7 @@ const structuredData = {
         },
       ],
       description:
-        "Steve Gregson is an award-winning London theatre photographer whose work includes productions at the Young Vic, Kiln Theatre, Orange Tree Theatre and in the West End. With over 25 years working in theatre across performance, design, lighting and technical management, he brings an instinctive understanding of the moments, movement and visual language that make each production distinctive. He has photographed more than 400 productions and works regularly with leading drama schools including Mountview, ArtsEd and Guildford School of Acting.",
+        "Steve Gregson is an award-winning London theatre photographer whose work includes productions at the Young Vic, Kiln Theatre, Orange Tree Theatre and in the West End. With over 25 years working in theatre across performance, design, lighting and technical management, he brings an instinctive understanding of the moments, movement and visual language that make each production distinctive. He has photographed over 500 productions and works regularly with leading drama schools including Mountview, ArtsEd and Guildford School of Acting.",
       sameAs: SAME_AS,
       homeLocation: {
         "@type": "Place",

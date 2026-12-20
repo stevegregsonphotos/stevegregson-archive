@@ -284,7 +284,7 @@ export default async function Home() {
         </header>
 
         <div className="homepage-work-grid">
-          {workCards.map((item, index) => {
+          {workCards.map((item) => {
             const image = portfolio[item.id]?.[0];
 
             const imageSrc =
@@ -350,10 +350,6 @@ export default async function Home() {
                 </div>
 
                 <div className="homepage-work-card-copy">
-                  <span className="homepage-work-card-number">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
                   <div className="homepage-work-card-title">
                     <h3>{item.title}</h3>
                     <p>{item.description}</p>

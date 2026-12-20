@@ -855,15 +855,6 @@ a {
   padding: clamp(1.6rem, 2.5vw, 2.6rem);
 }
 
-.homepage-work-card-number {
-  position: absolute;
-  top: clamp(1.6rem, 2.5vw, 2.6rem);
-  left: clamp(1.6rem, 2.5vw, 2.6rem);
-  color: #c7a369;
-  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  font-size: 1rem;
-}
-
 .homepage-work-card-title {
   max-width: 27rem;
 }
@@ -1089,11 +1080,6 @@ a {
 
   .homepage-work-card-copy {
     padding: 1.35rem;
-  }
-
-  .homepage-work-card-number {
-    top: 1.35rem;
-    left: 1.35rem;
   }
 
   .homepage-work-card-title h3 {
