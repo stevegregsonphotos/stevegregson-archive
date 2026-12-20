@@ -1,6 +1,6 @@
 # Steve Gregson Archive — Project Status (handover)
 
-Last updated: 18 December 2026, 13:55 (London)
+Last updated: 20 December 2026, 20:00 (London)
 
 This is the short handover a new chat should read first. Keep it short:
 it is read at the start of every chat, so length costs usage. Older, longer
@@ -118,6 +118,22 @@ cost an extra Vercel build.
 - **X (Twitter) removed — LIVE 1 Nov:** taken out of the site's hidden profile lists (`SAME_AS` in `app/layout.tsx` and `/llms.txt`), and from the Google Business Profile social links (Google review pending). Steve doesn't use X and can't log in; don't add it back. Went live together with the three 29 Oct items below (People search, Mac folder fix, Storage folder Download), so those are LIVE too.
 
 ## Waiting / in progress
+
+- **WAITING FOR "go live" (20 Dec): homepage "less vibe-coded" tidy.** Steve
+  loves the design; only small fixes (he picked 4 of 8 from a before/after
+  mockup). (1) Removed the "Selected work 2020–2026" hero label (`app/page.tsx`
+  + its `.selected-work` CSS). (2) Top menu "Selected Work" → "Work"
+  (`components/Header.tsx`), matching the footer. (3) **Broken Production
+  Photography card fixed:** it pointed at the OLD static "godspell" page's
+  R2 files (`godspell/GODSPELL-Genesis-58.webp`), gone since the old page
+  was deleted after the 21 Nov re-import; now uses the same photo from
+  `godspell-genesis-company-mountview-june-2026/09-godspell-genesis-58.webp`
+  (checked: main + `__cards` copies exist). Lesson: homepage card images
+  are hard-coded to production slugs — deleting/re-importing a production
+  breaks them. (4) BIPP credential now same style as FRSA/FEP (Steve's
+  call; reverses the 1 Dec "a step smaller"). Not done (Steve didn't pick):
+  headline, "Recent work for" still line, "What I shoot.", card numbers/
+  descriptions, gold banner wording. tsc/eslint/build compile OK.
 
 - **LIVE 18 Dec ~13:50 (Steve: "go live"): AI photo descriptions fixed.**
   "Describe new photos with AI" failed with "404 model gpt-5 has been

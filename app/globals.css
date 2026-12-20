@@ -209,21 +209,6 @@ a {
     );
 }
 
-.selected-work {
-  position: absolute;
-  top: 11.5rem;
-  left: 3.8rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.32rem;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.49rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
 .hero-content {
   position: absolute;
   left: 8%;
@@ -257,14 +242,6 @@ a {
   font-size: clamp(1rem, 1.35vw, 1.4rem);
   font-style: italic;
   line-height: 1.15;
-}
-
-/* On shorter laptop screens the taller hero copy would reach the
-   "Selected work" label, so the label steps aside. */
-@media (max-height: 760px) {
-  .selected-work {
-    display: none;
-  }
 }
 
 /* Hero buttons: Check a date + the archive */
@@ -364,10 +341,6 @@ a {
 
   .desktop-navigation {
     gap: 1.1rem;
-  }
-
-  .selected-work {
-    display: none;
   }
 
   .hero-content {
@@ -741,17 +714,6 @@ a {
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(0.95rem, 1.3vw, 1.25rem);
   line-height: 1.25;
-}
-
-/* BIPP sits after FRSA and the FEP award, a step smaller. */
-.homepage-credentials-minor span {
-  color: rgba(17, 16, 15, 0.7);
-}
-
-.homepage-credentials-minor p {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.8rem;
-  line-height: 1.45;
 }
 
 @media (max-width: 900px) {

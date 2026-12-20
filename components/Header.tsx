@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 const SECTIONS = [
   {
     href: "/selected-work",
-    label: "Selected Work",
+    label: "Work",
     paths: ["/selected-work", "/rehearsals", "/marketing-pr"],
   },
   {

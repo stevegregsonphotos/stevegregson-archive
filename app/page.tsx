@@ -125,7 +125,7 @@ export default async function Home() {
         photos={[
           { src: "/images/homepage-hero.webp", alt: "A dramatic theatre production photographed by Steve Gregson" },
           { src: "/images/homepage-hero-mobile.webp", alt: "A dramatic theatre production photographed by Steve Gregson" },
-          { src: getProductionImageUrl("godspell", "GODSPELL-Genesis-58.webp"), alt: "A dramatic live theatre performance photographed by Steve Gregson" },
+          { src: getProductionImageUrl("godspell-genesis-company-mountview-june-2026", "09-godspell-genesis-58.webp"), alt: "A dramatic live theatre performance photographed by Steve Gregson" },
           { src: "/images/rehearsals/voice-of-the-turtle.webp", alt: "Actors photographed during rehearsal by Steve Gregson" },
           { src: "/images/Marketing-PR/alice-in-wonderland.webp", alt: "Alice in Wonderland campaign photography by Steve Gregson" },
         ]}
@@ -147,11 +147,6 @@ export default async function Home() {
         </picture>
 
         <div className="homepage-hero-overlay" />
-
-        <div className="selected-work">
-          <span>Selected work</span>
-          <span>2020–2026</span>
-        </div>
 
         <div className="hero-content">
           <p className="hero-location">
@@ -295,8 +290,8 @@ export default async function Home() {
             const imageSrc =
               item.id === "production"
                 ? getProductionCardImageUrl(
-                    "godspell",
-                    "GODSPELL-Genesis-58.webp",
+                    "godspell-genesis-company-mountview-june-2026",
+                    "09-godspell-genesis-58.webp",
                   )
                 : item.id === "rehearsal"
                   ? "/images/rehearsals/voice-of-the-turtle.webp"
@@ -394,7 +389,7 @@ export default async function Home() {
           </p>
         </div>
 
-        <div className="homepage-credentials-minor">
+        <div>
           <span>Professional accreditation</span>
           <p>
             Licentiate of the British Institute of Professional
