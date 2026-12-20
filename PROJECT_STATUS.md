@@ -119,7 +119,7 @@ cost an extra Vercel build.
 
 ## Waiting / in progress
 
-- **WAITING FOR "go live" (20 Dec): homepage "less vibe-coded" tidy.** Steve
+- **LIVE 20 Dec ~20:05 (Steve: "go live"): homepage "less vibe-coded" tidy.** Steve
   loves the design; only small fixes (he picked 4 of 8 from a before/after
   mockup). (1) Removed the "Selected work 2020–2026" hero label (`app/page.tsx`
   + its `.selected-work` CSS). (2) Top menu "Selected Work" → "Work"
@@ -139,8 +139,10 @@ cost an extra Vercel build.
   the About page (`app/about/page.tsx`) AND in the hidden site description
   search engines read (`app/layout.tsx` JSON-LD). Still open, Steve's
   wording to choose: About "Photography that understands the production—
-  not only the picture", gold banner line; smallest labels could be a bit
-  bigger/less faint.
+  not only the picture", gold banner line (Claude offered options; Steve
+  not ready yet); smallest labels could be a bit bigger/less faint.
+  This status commit pushed to live only — fast-forward the test branch
+  with the next job.
 
 - **LIVE 18 Dec ~13:50 (Steve: "go live"): AI photo descriptions fixed.**
   "Describe new photos with AI" failed with "404 model gpt-5 has been
