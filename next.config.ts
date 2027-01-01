@@ -177,6 +177,24 @@ const nextConfig: NextConfig = {
         destination: "/productions/the-lonely-londoners",
         statusCode: 301,
       },
+      // Old production addresses Google still tries (Jan 2027 health check).
+      // The single old Godspell page became two pages (one per company,
+      // 21 Nov 2026); the old address goes to the first company.
+      {
+        source: "/productions/godspell",
+        destination: "/productions/godspell-genesis-company-mountview-june-2026",
+        permanent: true,
+      },
+      {
+        source: "/productions/13-june-2022",
+        destination: "/productions/13-guildford-school-of-acting-june-2022",
+        permanent: true,
+      },
+      {
+        source: "/productions/summer-school-2026",
+        destination: "/productions/mountview-summer-school-2026-mountview-september-2026",
+        permanent: true,
+      },
       // Old stevegregsonphotos.com pages still in search results.
       {
         source: "/theatrephotography",

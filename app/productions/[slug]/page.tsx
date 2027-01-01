@@ -104,6 +104,33 @@ async function distinguishedProductionTitle(production: {
   return `${production.title} (${production.year})`;
 }
 
+/*
+ * Some venues were typed with their full street address ("…, 14 Bath Road,
+ * Chiswick, London W4 1LY"), which made Google page titles very long. For
+ * the title and description only, stop at the first part that starts with
+ * a house number or is a postcode. Tour listings (several venues split by
+ * ";") are left as they are.
+ */
+function shortVenue(venue: string): string {
+  if (!venue || venue.includes(";")) {
+    return venue;
+  }
+
+  const parts = venue
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+
+  const cut = parts.findIndex(
+    (part, index) =>
+      index > 0 &&
+      (/^\d/.test(part) ||
+        /^[a-z]{1,2}\d[a-z\d]?\s*\d[a-z]{2}$/i.test(part)),
+  );
+
+  return cut === -1 ? venue : parts.slice(0, cut).join(", ");
+}
+
 export async function generateMetadata({
   params,
 }: ProductionPageProps): Promise<Metadata> {
@@ -139,10 +166,10 @@ export async function generateMetadata({
     `/productions/${production.slug}`;
 
   const title =
-    `${await distinguishedProductionTitle(production)} — Theatre Photography at ${production.venue}`;
+    `${await distinguishedProductionTitle(production)} — Theatre Photography at ${shortVenue(production.venue)}`;
 
   const description =
-    `${production.title} at ${production.venue} (${production.year}), photographed by London theatre photographer Steve Gregson. Production photography, cast and creative credits.`;
+    `${production.title} at ${shortVenue(production.venue)} (${production.year}), photographed by London theatre photographer Steve Gregson. Production photography, cast and creative credits.`;
 
   return {
     title,

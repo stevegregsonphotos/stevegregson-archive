@@ -1,6 +1,6 @@
 # Steve Gregson Archive — Project Status (handover)
 
-Last updated: 20 December 2026, 20:00 (London)
+Last updated: 1 January 2027 (London)
 
 This is the short handover a new chat should read first. Keep it short:
 it is read at the start of every chat, so length costs usage. Older, longer
@@ -118,6 +118,27 @@ cost an extra Vercel build.
 - **X (Twitter) removed — LIVE 1 Nov:** taken out of the site's hidden profile lists (`SAME_AS` in `app/layout.tsx` and `/llms.txt`), and from the Google Business Profile social links (Google review pending). Steve doesn't use X and can't log in; don't add it back. Went live together with the three 29 Oct items below (People search, Mac folder fix, Storage folder Download), so those are LIVE too.
 
 ## Waiting / in progress
+
+- **WAITING FOR "GO LIVE" (1 Jan 2027): monthly health check fixes** (on the
+  test branch; it is based on live's 3806442, so go live is a fast-forward).
+  (1) 301 redirects in `next.config.ts` for three old production addresses
+  Google still tries (404 in Search Console): `/productions/godspell` →
+  Godspell - Genesis Company (old single page split into two companies
+  21 Nov; Revelation page also exists), `/productions/13-june-2022` →
+  `13-guildford-school-of-acting-june-2022`, `/productions/summer-school-2026`
+  → `mountview-summer-school-2026-mountview-september-2026`.
+  (2) `shortVenue()` in `app/productions/[slug]/page.tsx`: page title +
+  description stop the venue at the first house-number/postcode part
+  ("ALW Foundation Theatre, ArtsEd, 14 Bath Road…" → "…, ArtsEd"). About 17
+  titles change (Dance Show 2026, 10 Mountview pages, Jermyn St, Playground
+  Theatre, London Youth Theatre, Clonter). ";" tour lists untouched; visible
+  page text unchanged. tsc + eslint clean.
+  **The 34 productions credited only "Photography" are correct as they are**
+  (Steve: no other credits he can name accurately) — don't flag them again.
+  Footer copyright uses the current year; the prebuilt pages still said
+  2026 until this publish (browser already shows 2027).
+  Made from the linked Mac in a separate clone (the chat's GitHub
+  connection was read-only); Steve pushed it from Terminal.
 
 - **LIVE 20 Dec ~20:05 (Steve: "go live"): homepage "less vibe-coded" tidy.** Steve
   loves the design; only small fixes (he picked 4 of 8 from a before/after
