@@ -119,8 +119,9 @@ cost an extra Vercel build.
 
 ## Waiting / in progress
 
-- **WAITING FOR "GO LIVE" (1 Jan 2027): monthly health check fixes** (on the
-  test branch; it is based on live's 3806442, so go live is a fast-forward).
+- **LIVE 1 Jan 2027 ~11:00 (Steve: "go live"): monthly health check fixes.**
+  (Status commit pushed to live only — fast-forward the test branch with
+  the next job.)
   (1) 301 redirects in `next.config.ts` for three old production addresses
   Google still tries (404 in Search Console): `/productions/godspell` →
   Godspell - Genesis Company (old single page split into two companies
