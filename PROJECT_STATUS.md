@@ -119,9 +119,16 @@ cost an extra Vercel build.
 
 ## Waiting / in progress
 
+- **LIVE 1 Jan 2027 ~11:55 (Steve: "Fix header"): phone header made solid.**
+  Page text showed through the sticky menu on phones (≤720px). `.site-header`
+  in `app/globals.css` now has the page's #11100f background, plus an upward
+  shadow to cover the strip behind the phone's clock. Layout and desktop
+  unchanged. Steve saw a before/after picture. Test + live branches both here.
+  Same day: Google Business Profile description changed to "over 500
+  productions" (sent for Google's review). Facebook has no number. LinkedIn
+  NOT checked (Chrome signed out). Instagram bio: Steve choosing the wording.
+
 - **LIVE 1 Jan 2027 ~11:00 (Steve: "go live"): monthly health check fixes.**
-  (Status commit pushed to live only — fast-forward the test branch with
-  the next job.)
   (1) 301 redirects in `next.config.ts` for three old production addresses
   Google still tries (404 in Search Console): `/productions/godspell` →
   Godspell - Genesis Company (old single page split into two companies
@@ -1255,6 +1262,10 @@ cost an extra Vercel build.
   Dropbox folder available offline → curate → import → tick off → set
   back to online-only. Curated so far: David Copperfield (free route),
   Little Brother (paid route, first test). Stage Door Jonny imported.
+  **Jermyn Street checked 1 Jan 2027: every show in Dropbox is on the site**
+  (ignore D10 Studio Shoot, headshots, portraits, building folders, Ebe,
+  Frieze, Frontage, Darcy, F&R Steve, TEST). Only rehearsal sets without a
+  page: Owners, The Oyster Problem, This Beautiful Future (optional).
 - Mountview move checklist artifact:
   https://claude.ai/artifact/3KaMy6VmDJAe6GRjDx6Rmh. Steve keeps Dropbox
   for other clients.

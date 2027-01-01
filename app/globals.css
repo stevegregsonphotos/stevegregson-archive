@@ -369,11 +369,11 @@ a {
     z-index: 100;
     align-items: flex-start;
     padding-top: 2.1rem;
-    background: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+    /* Solid, so page text never shows through the menu while scrolling.
+       The upward shadow also covers the strip behind the phone's clock. */
+    background: #11100f;
+    box-shadow: 0 -6rem 0 #11100f;
     border-bottom: 0;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
   }
 
   .brand {
